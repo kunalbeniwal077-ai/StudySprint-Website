@@ -1,0 +1,159 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>StudySprint</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>StudySprint 🚀</h1>
+    <button onclick="toggleDarkMode()" id="darkModeButton">
+    🌙 Dark Mode
+</button>
+    <p>Your Smart Study Planner</p>
+</header>
+
+<main>
+    <nav class="navbar">
+    <a href="#dashboard">🏠 Dashboard</a>
+    <a href="#tasks">📚 My Tasks</a>
+    <a href="#timetable">🕒 Timetable</a>
+    <a href="#reports">📊 Reports</a>
+</nav>
+    <h2 id="welcomeMessage">Welcome, Student! 👋</h2>
+
+<div class="profile">
+    <input type="text" id="studentName" placeholder="Enter your name">
+    <input type="text" id="studentClass" placeholder="Enter your class">
+    <input type="text" id="schoolName" placeholder="Enter your school name">
+    <button onclick="saveProfile()">Save Profile</button>
+</div>
+    <p>Make today productive.</p>
+
+    <h3 id="dashboard">📊 My Dashboard</h3>
+
+    <div class="dashboard">
+        <div class="stat">
+            <h2 id="totalTasks">0</h2>
+            <p>Total Tasks</p>
+        </div>
+
+        <div class="stat">
+            <h2 id="completedTasks">0</h2>
+            <p>Completed</p>
+        </div>
+
+        <div class="stat">
+            <h2 id="pendingTasks">0</h2>
+            <p>Pending</p>
+        </div>
+
+        <div class="stat">
+            <h2 id="progress">0%</h2>
+            <p>Progress</p>
+        </div>
+    </div>
+
+    
+    <h3>🎯 My Daily Study Goal</h3>
+
+<div class="stat">
+    <p>Set your daily task target:</p>
+
+    <input type="number" id="dailyGoal" min="1" placeholder="Enter target">
+
+    <button onclick="saveDailyGoal()">Save Goal</button>
+
+    <h2 id="goalProgress">0 / 0</h2>
+    <p>Tasks completed towards your goal</p>
+</div><h3 id="tasks">📚 My Study Tasks</h3>
+<div class="task-filters">
+    <input
+        type="text"
+        id="searchTask"
+        placeholder="🔍 Search your tasks..."
+        oninput="showTasks()"
+    >
+
+    <select id="filterSubject" onchange="showTasks()">
+        <option value="All">All Subjects</option>
+        <option value="Maths">Maths</option>
+        <option value="Science">Science</option>
+        <option value="English">English</option>
+        <option value="SST">SST</option>
+        <option value="Hindi">Hindi</option>
+        <option value="Other">Other</option>
+    </select>
+
+    <select id="filterStatus" onchange="showTasks()">
+        <option value="All">All Tasks</option>
+        <option value="Completed">Completed</option>
+        <option value="Pending">Pending</option>
+    </select>
+</div>
+
+    <select id="subjectInput">
+        <option value="Maths">Maths</option>
+        <option value="Science">Science</option>
+        <option value="English">English</option>
+        <option value="SST">SST</option>
+        <option value="Hindi">Hindi</option>
+        <option value="Other">Other</option>
+    </select>
+
+    <input id="taskInput" type="text"
+        placeholder="Enter your study task">
+
+    <button onclick="addTask()">Add Task</button>
+
+    <ul id="taskList"></ul>
+<footer class="creator-credit">
+    Made with ❤️ by Mr Kunal Beniwal
+</footer>
+</main>
+
+
+<h3>📅 Exam Countdown</h3>
+
+<div class="stat">
+    <p>Enter your exam date:</p>
+
+    <input type="date" id="examDate">
+
+    <button onclick="saveExamDate()">Save Exam Date</button>
+
+    <h2 id="countdown">No exam date set</h2>
+</div>
+<h3 id="reports">📈 Weekly Progress Report</h3>
+<h3>📚 Subject-wise Performance</h3>
+
+<div id="subjectPerformance"></div>
+
+<div class="stat">
+    <h2 id="weeklyCompleted">0</h2>
+    <p>Tasks completed this week</p>
+</div>
+<h3 id="timetable">🕒 My Daily Timetable</h3>
+
+<input type="time" id="studyTime">
+
+<select id="timetableSubject">
+    <option value="Maths">Maths</option>
+    <option value="Science">Science</option>
+    <option value="English">English</option>
+    <option value="SST">SST</option>
+    <option value="Hindi">Hindi</option>
+</select>
+
+<input type="text" id="studyActivity"
+    placeholder="What will you study?">
+
+<button onclick="addSchedule()">Add to Timetable</button>
+
+<ul id="timetableList"></ul>
+</body>
+<script src="script.js"></script>
+</html>
